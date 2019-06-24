@@ -5,6 +5,10 @@ It allows to introduce the notion of dynamics into most spatial models used in t
 
 The idea builds on the success of the Frequency Map Enhancement ([FreMEn](http://fremen.uk)), which also models periodic changes and was shown to improve efficiency of mobile robots as they learned the dynamics of their operational environments.
 
+### How does it work ?
+
+Let us explain on an example: Let's say that you measured the number of people present in a certain area. What you get is tuples $x$.
+
 For details, please refer to the papers published so far:
 
 ### References
