@@ -7,7 +7,8 @@ The idea builds on the success of the Frequency Map Enhancement ([FreMEn](http:/
 
 ### How does it work ?
 
-Let us explain on an example: Let's say that you measured the number of people present in a certain area. What you get is tuples $x$.
+Let us explain on an example: Let's say that you measured the number of people present in a certain area. Let's say that every time _t_ you do the measurement, you obtain a number _a(t)_. After two days of measurements, you will get data that might look like the following picture.
+
 
 For details, please refer to the papers published so far:
 
