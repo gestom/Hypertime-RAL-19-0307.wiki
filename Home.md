@@ -5,15 +5,16 @@ It allows to introduce the notion of dynamics into most spatial models used in t
 
 The idea builds on the success of the Frequency Map Enhancement ([FreMEn](http://fremen.uk)), which also models periodic changes and was shown to improve efficiency of mobile robots as they learned the dynamics of their operational environments.
 
-### How does it work in short ?
+### What is the core idea ?
+
+Let's say that you measured the number of people present in a certain area and you want to use the learned data to predict how many people will be present in the future. Hypertime takes the data points _(a,t)_ observed over time (top, black) and processes them by frequency analysis~[FreMEn](fremen.uk) to determine a dominant periodicity _T_. Then, it projects the time _t_ onto a 2d space (called hypertime) and the vectors _(a,t)_ become _(a, cos(2π t/T), sin(2π t/T))$ (bottom, left). The projected data are then clustered (bottom, center, blue) to estimate the distribution of _a_ over the hypertime space (green). Projection of the distribution back to the uni-dimensional time domain allows to calculate the probabilistic distribution of _a_ for any past or future time.
 
 ![Example data](https://raw.githubusercontent.com/wiki/gestom/Hypertime-RAL-19-0307/fig/hypertime.png)
 
-The data points _(a,t)_ observed over time (top, black) are first processed by frequency analysis~[FreMEn](fremen.uk) to determine a dominant periodicity _T_. Then, the time _t_ is projected onto a 2d space (called hypertime) and the vectors _(a,t)_ become _(a, cos(2π t/T), sin(2π t/T))$ (bottom, left). The projected data are then clustered (bottom, center, blue) to estimate the distribution of _a_ over the hypertime space (green). Projection of the distribution back to the uni-dimensional time domain allows to calculate the probabilistic distribution of _a_ for any past or future time.
 
 ### Any detailed explanation ?
 
-Let us explain on an example: Let's say that you measured the number of people present in a certain area. Let's say that every time _t<sub>i</sub>_ you do the measurement, you obtain a number _a<sub>i</sub>_. After two days of measurements, you will get data that might look like the ones in Figure 1.
+Let us explain using the same example again: Let's say that you measured the number of people present in a certain area. Let's say that every time _t<sub>i</sub>_ you do the measurement, you obtain a number _a<sub>i</sub>_. After two days of measurements, you will get data that might look like the ones in Figure 1.
 
 ![Example data](https://raw.githubusercontent.com/wiki/gestom/Hypertime-RAL-19-0307/fig/hyt0.png) 
 
