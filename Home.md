@@ -11,7 +11,7 @@ Let us explain on an example: Let's say that you measured the number of people p
 
 #### Initialization
 Then, we store all measurements _a<sub>i</sub>_ as _<sup>0</sup>x<sub>i</sub>_.
-This means that we neglect the time domain, 
+This means that we neglect the time domain for now.
 
 #### Clustering
 
@@ -19,7 +19,16 @@ Then, we run clustering over the _<sup>0</sup>x<sub>i</sub>_. Let's say that we 
 
 #### Model Error Estimation
 
-Using the model from the previous step, we predict the value for every point _a<sub>i</sub>_ and 
+Using the model from the previous step, we predict the value of _a'<sub>i</sub>_ for every time _t<sub>i</sub>_ and we calculate an error _e<sub>i</sub>=_a'<sub>i</sub>-_a<sub>i</sub>. We sum the square of all the errors, obtaining the model error _<sup>0</sup>E_. Since our model neglects time, the predicted values for all _a<sub>i</sub> will be identical and equal to the mean of the GMM model build. The errors we get will look like this:
+
+#### Identification of periodicities 
+
+Now, we take the errors _e<sub>i</sub> and times _i<sub>i</sub> we check if they exhibit any periodical pattern. In practice, we use the [FreMEn](fremen.uk) tool, based on the Fourier Transform to find if there is any periodicity. The Fourier Transform will tell us that the error exhibits a strong daily periodicity _T_.
+
+#### Hypertime space extension
+
+Now, we take all values in _<sup>0</sup>x<sub>i</sub>_ and add the temporal information to them. This is done by extending each _<sup>0</sup>x<sub>i</sub>_ with two additional values  _sin(2π t<sub>i</sub>/T)_ and _cos(2π t<sub>i</sub>/T)_, obtaining a vector _<sup>1</sup>x<sub>i</sub> = (_<sup>0</sup>x<sub>i</sub>_,sin(2π t<sub>i</sub>/T)_ ,_cos(2π t<sub>i</sub>/T)_).
+
 
 For details, please refer to the papers published so far:
 
