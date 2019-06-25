@@ -7,8 +7,19 @@ The idea builds on the success of the Frequency Map Enhancement ([FreMEn](http:/
 
 ### How does it work ?
 
-Let us explain on an example: Let's say that you measured the number of people present in a certain area. Let's say that every time _t_ you do the measurement, you obtain a number _a(t)_. After two days of measurements, you will get data that might look like the following picture.
+Let us explain on an example: Let's say that you measured the number of people present in a certain area. Let's say that every time _t<sub>i</sub>_ you do the measurement, you obtain a number _a<sub>i</sub>_. After two days of measurements, you will get data that might look like the following picture. Now say that you want to predict the number of people for day 3 at 5pm. Application of the hypertime method would do the following steps:
 
+#### Initialization
+Then, we store all measurements _a<sub>i</sub>_ as _<sup>0</sup>x<sub>i</sub>_.
+This means that we neglect the time domain, 
+
+#### Clustering
+
+Then, we run clustering over the _<sup>0</sup>x<sub>i</sub>_. Let's say that we chose to use Gaussian mixtures with two clusters. We should get an estimate of the probabilistic distribution of _a_ as displayed on the picture. 
+
+#### Model Error Estimation
+
+Using the model from the previous step, we predict the value for every point _a<sub>i</sub>_ and 
 
 For details, please refer to the papers published so far:
 
