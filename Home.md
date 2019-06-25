@@ -7,7 +7,7 @@ The idea builds on the success of the Frequency Map Enhancement ([FreMEn](http:/
 
 ### What is the core idea ?
 
-Let's say that you measured the number of people present in a certain area and you want to use the learned data to predict how many people will be present in the future. Hypertime takes the data points _(a,t)_ observed over time (top, black) and processes them by frequency analysis~[FreMEn](fremen.uk) to determine a dominant periodicity _T_. Then, it projects the time _t_ onto a 2d space (called hypertime) and the vectors _(a,t)_ become _(a, cos(2π t/T), sin(2π t/T))$ (bottom, left). The projected data are then clustered (bottom, center, blue) to estimate the distribution of _a_ over the hypertime space (green). Projection of the distribution back to the uni-dimensional time domain allows to calculate the probabilistic distribution of _a_ for any past or future time.
+Let's say that you measured the number of people present in a certain area and you want to use the learned data to predict how many people will be present in the future. Hypertime takes the data points _(a,t)_ observed over time (top, black) and processes them by frequency analysis~[FreMEn](http://fremen.uk) to determine a dominant periodicity _T_. Then, it projects the time _t_ onto a 2d space (called hypertime) and the vectors _(a,t)_ become _(a, cos(2π t/T), sin(2π t/T))$ (bottom, left). The projected data are then clustered (bottom, center, blue) to estimate the distribution of _a_ over the hypertime space (green). Projection of the distribution back to the uni-dimensional time domain allows to calculate the probabilistic distribution of _a_ for any past or future time.
 
 ![Example data](https://raw.githubusercontent.com/wiki/gestom/Hypertime-RAL-19-0307/fig/hypertime.png)
 
@@ -43,7 +43,7 @@ Using the model from the previous step, we predict the value of _a'<sub>i</sub>_
 
 #### Identification of periodicities 
 
-Now, we take the errors _e<sub>i</sub> and times _i<sub>i</sub> we check if they exhibit any periodical pattern. In practice, we use the [FreMEn](fremen.uk) tool, based on the Fourier Transform to find if there is any periodicity. The Fourier Transform will tell us that the error exhibits a strong daily periodicity _T<sub>1</sub>_. This basically corresponds to finding the best sine wave to fit the errors.
+Now, we take the errors _e<sub>i</sub> and times _i<sub>i</sub> we check if they exhibit any periodical pattern. In practice, we use the [FreMEn](http://fremen.uk) tool, based on the Fourier Transform to find if there is any periodicity. The Fourier Transform will tell us that the error exhibits a strong daily periodicity _T<sub>1</sub>_. This basically corresponds to finding the best sine wave to fit the errors.
 
 #### Hypertime space extension
 
@@ -59,7 +59,7 @@ This time, we run clustering over the _<sup>1</sup>x<sub>i</sub>_. Let's say tha
 Knowledge of the _p(a,t)_ allows to determine the most likely _a_ for a given time _t_. Thus, we calculate the training set datapoints errors _e<sub>i</sub>_ and overall model error _<sup>1</sup>E_ as during the first iteration. 
 
 #### Identification of periodicities 
-Again, we use the [FreMen](fremen.uk) to extract a dominant periodicity in the error _e<sub>i</sub>_, obtaining a second periodicity _T<sub>1</sub>_. However, the value of _T<sub>2</sub>_ is unlikely to reflect real periodicity in the data.
+Again, we use the [FreMen](http://fremen.uk) to extract a dominant periodicity in the error _e<sub>i</sub>_, obtaining a second periodicity _T<sub>1</sub>_. However, the value of _T<sub>2</sub>_ is unlikely to reflect real periodicity in the data.
 
 #### Hypertime space extension
 Again we extend every _<sup>1</sup>x<sub>i</sub>_ with two additional values  _sin( 2π t<sub>i</sub> /T<sub>2</sub> )_ and _cos( 2π t<sub>i</sub> /T<sub>2</sub> )_, obtaining a set of vectors _<sup>2</sup>x<sub>i</sub> = ( a<sub>i</sub>, sin( 2π t<sub>i</sub> /T<sub>1</sub> ), cos( 2π t<sub>i</sub> /T<sub>1</sub> ), sin( 2π t<sub>i</sub> /T<sub>2</sub> ), cos( 2π t<sub>i</sub> /T<sub>2</sub> ) )_.
