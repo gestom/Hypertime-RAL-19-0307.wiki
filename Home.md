@@ -6,26 +6,38 @@ It allows to introduce the notion of dynamics into most spatial models used in t
 The idea builds on the success of the Frequency Map Enhancement ([FreMEn](http://fremen.uk)), which also models periodic changes and was shown to improve efficiency of mobile robots as they learned the dynamics of their operational environments.
 
 ### How does it work ?
+![Example data](https://raw.githubusercontent.com/wiki/gestom/Hypertime-RAL-19-0307/fig/hypertime.png) 
 
-Let us explain on an example: Let's say that you measured the number of people present in a certain area. Let's say that every time _t<sub>i</sub>_ you do the measurement, you obtain a number _a<sub>i</sub>_. After two days of measurements, you will get data that might look like the following picture. Now say that you want to predict the number of people for day 3 at 5pm. Application of the hypertime method would do the following steps:
+Let us explain on an example: Let's say that you measured the number of people present in a certain area. Let's say that every time _t<sub>i</sub>_ you do the measurement, you obtain a number _a<sub>i</sub>_. After two days of measurements, you will get data that might look like the ones in Figure 1.
 
-#### Initialization
-Then, we store all measurements _a<sub>i</sub>_ as _<sup>0</sup>x<sub>i</sub>_.
-This means that we neglect the time domain for now.
+![Example data](https://raw.githubusercontent.com/wiki/gestom/Hypertime-RAL-19-0307/fig/hyt0.png) 
+
+Now say that you want to predict the number of people for day 3 at 5pm. Ideally, you would like to have some model, that could tell you how likely it is to measure a given _a_ at a given time _t_. In other words, you want to have a way to obtain a conditional probability density function _p(a|t)_.
+The method presented here provides such a model by processing the data as follows:
+
+#### Initialisation
+
+First, we store all measurements _a<sub>i</sub>_ as _<sup>0</sup>x<sub>i</sub>_.
+This means that we neglect the time domain for now and we only consider the values of _a_, which corresponds to the vertical axis of the graph, see Figure 2.
+
+![Example data](https://raw.githubusercontent.com/wiki/gestom/Hypertime-RAL-19-0307/fig/hyt1.png) 
 
 ### Iteration 0
-
 #### Clustering
 
-Then, we run clustering over the _<sup>0</sup>x<sub>i</sub>_. Let's say that we chose to use Gaussian mixtures with two clusters. We should get an estimate of the probabilistic distribution of _a_ as displayed on the picture. After this step, we can estimate the probability of obtaining a given measurement _a_. Although we could estimate the probabilistic distribution of _a_ analytically, a practical solution to estimate it is calculating _p(a)_ over the domain of _a_.
+To obtain _p(a)_, we run clustering over the _<sup>0</sup>x<sub>i</sub>_. Let's say that we chose to use Gaussian mixtures with two clusters. We should get an estimate of the probabilistic distribution of _a_ as displayed in green in Figure 3. After this step, we can estimate the probability of obtaining a given measurement _a_. Although we could estimate the probabilistic distribution of _a_ analytically, a practical solution to estimate it is calculating _p(a)_ over the domain of _a_ in a numerical way.
+
+![Example data](https://raw.githubusercontent.com/wiki/gestom/Hypertime-RAL-19-0307/fig/hyt2.png)
 
 #### Model Error Estimation
 
-Using the model from the previous step, we predict the value of _a'<sub>i</sub>_ for every time _t<sub>i</sub>_ and we calculate an error _e<sub>i</sub>=_a'<sub>i</sub>-_a<sub>i</sub>. We sum the square of all the errors, obtaining the model error _<sup>0</sup>E_. Since our model neglects time, the predicted values for all _a<sub>i</sub> will be identical and equal to the mean of the GMM model build. The errors we get will look like this:
+Using the model from the previous step, we predict the value of _a'<sub>i</sub>_ for every time _t<sub>i</sub>_ and we calculate an error _e<sub>i</sub>=_a'<sub>i</sub>-_a<sub>i</sub>. We sum the square of all the errors, obtaining the model error _<sup>0</sup>E_. Since our model neglects time, the predicted values for all _a<sub>i</sub> will be identical and equal to the mean of the GMM model build in the previous step. The errors we get will look like this:
+
+![Example data](https://raw.githubusercontent.com/wiki/gestom/Hypertime-RAL-19-0307/fig/hyt3.png)
 
 #### Identification of periodicities 
 
-Now, we take the errors _e<sub>i</sub> and times _i<sub>i</sub> we check if they exhibit any periodical pattern. In practice, we use the [FreMEn](fremen.uk) tool, based on the Fourier Transform to find if there is any periodicity. The Fourier Transform will tell us that the error exhibits a strong daily periodicity _T<sub>1</sub>_.
+Now, we take the errors _e<sub>i</sub> and times _i<sub>i</sub> we check if they exhibit any periodical pattern. In practice, we use the [FreMEn](fremen.uk) tool, based on the Fourier Transform to find if there is any periodicity. The Fourier Transform will tell us that the error exhibits a strong daily periodicity _T<sub>1</sub>_. This basically corresponds to finding the best sine wave to fit the errors.
 
 #### Hypertime space extension
 
