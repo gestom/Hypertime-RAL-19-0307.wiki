@@ -13,7 +13,7 @@ Let us explain on an example: Let's say that you measured the number of people p
 Then, we store all measurements _a<sub>i</sub>_ as _<sup>0</sup>x<sub>i</sub>_.
 This means that we neglect the time domain for now.
 
-### Iteration 1
+### Iteration 0
 
 #### Clustering
 
@@ -33,26 +33,31 @@ Now, we take all values in _<sup>0</sup>x<sub>i</sub>_ and add the temporal info
 _<sup>1</sup>x<sub>i</sub> = ( a<sub>i</sub>, sin( 2π t<sub>i</sub> /T<sub>1</sub> ), cos( 2π t<sub>i</sub> /T<sub>1</sub> ) )_.
 This causes the original timeline of _a<sub>i</sub>_ on Figure 1 to wrap around a unit circle, forming a cylinder as shown in Figure 3. In this space, measurements _a<sub>i</sub>_ from the similar time of the day will get close to each other, and form natural clusters characterising the number of people around at a given time of the day. Once the points are projected, we start with the next iteration.
 
-### Iteration 2
+### Iteration 1
 #### Clustering
-
 This time, we run clustering over the _<sup>1</sup>x<sub>i</sub>_. Let's say that we chose to use Gaussian mixtures with three clusters, and we can obtain clusters as on Figure 4. This model allows us to calculate the joint probability _p(a,t)_ be projecting it into the hypertime space, i.e. to _( a, sin( 2π t/T<sub>1</sub>), cos( 2π t/T<sub>1</sub>) )_ and calculating the membership function of the projected point to the aforementioned clusters. 
 
 #### Model Error Estimation
 Knowledge of the _p(a,t)_ allows to determine the most likely _a_ for a given time _t_. Thus, we calculate the training set datapoints errors _e<sub>i</sub>_ and overall model error _<sup>1</sup>E_ as during the first iteration. 
 
 #### Identification of periodicities 
-Again, we use the [FreMen](fremen.uk) to extract a dominant periodicity in the error _e<sub>i</sub>_, obtaining a second periodicity _T<sub>1</sub>_.
+Again, we use the [FreMen](fremen.uk) to extract a dominant periodicity in the error _e<sub>i</sub>_, obtaining a second periodicity _T<sub>1</sub>_. However, the value of _T<sub>2</sub>_ is unlikely to reflect real periodicity in the data.
 
 #### Hypertime space extension
-Again we extend _<sup>1</sup>x<sub>i</sub>_ with two additional values  _sin( 2π t<sub>i</sub> /T<sub>2</sub> )_ and _cos( 2π t<sub>i</sub> /T<sub>2</sub> )_, obtaining a vector _<sup>2</sup>x<sub>i</sub> = ( a<sub>i</sub>_, sin( 2π t<sub>i</sub> /T<sub>1</sub> ), cos( 2π t<sub>i</sub> /T<sub>1</sub> ), sin( 2π t<sub>i</sub> /T<sub>2</sub> ), cos( 2π t<sub>i</sub> /T<sub>2</sub> ) )_.
+Again we extend every _<sup>1</sup>x<sub>i</sub>_ with two additional values  _sin( 2π t<sub>i</sub> /T<sub>2</sub> )_ and _cos( 2π t<sub>i</sub> /T<sub>2</sub> )_, obtaining a set of vectors _<sup>2</sup>x<sub>i</sub> = ( a<sub>i</sub>, sin( 2π t<sub>i</sub> /T<sub>1</sub> ), cos( 2π t<sub>i</sub> /T<sub>1</sub> ), sin( 2π t<sub>i</sub> /T<sub>2</sub> ), cos( 2π t<sub>i</sub> /T<sub>2</sub> ) )_.
+Then, we proceed with a next iteration.
+
+### Iteration 2
+#### Clustering
+This time, we run clustering over the _<sup>2</sup>x<sub>i</sub>_ obtaining a model capable to represent _p(a,t)_ through projection of (_a_,_t_) into a 5D space from the previous step.
+
+#### Model Error Estimation
+Knowledge of the _p(a,t)_ allows to determine the most likely _a_ for a given time _t_. Thus, we calculate the training set datapoint errors _e<sub>i</sub>_ and overall model error _<sup>2</sup>E_ as during the first iteration. Since _T<sub>2</sub>_ is unlikely to represent a real periodicity, the model error _<sup>2</sup>E_ will be higher than the error _<sup>1</sup>E_ calculated during iteration 1. Thus, we will terminate the algorithm and use the model constructed during the clustering stage of iteration 1.
 
 
+### How to make predictions
 
-#### Prediction
-
-However, prediction for a given time means that you want to calculate the *conditional* probability _p(a|t)_. To do so, we first estimate the conditional probabilistic distribution _p(a|t)_ over the domain of _a_. This is performed in a practical manner - we fix the time _t_, for which we want to perform a prediction and we choose the values of _a<sub>c</sub>_, which represent _a_'s domain with sufficient granularity. Then, we project these values into the hypertime space, i.e. we form _( a<sub>c</sub>, sin( 2π t/T), cos( 2π t/T) )_ and calculate _p(a<sub>c</sub>,t) = p( a<sub>c</sub>, sin( 2π t/T), cos( 2π t/T) ) for all values of _a<sub>c</sub>_. Then, we normalize the results so that the sum of _p(a<sub>c</sub>,t)_ over all _a<sub>c</sub>_'s is 1.
-
+The model that we obtained calculates the joint probability _p(a,t)_ by projecting _(a,t)) into  _( a, sin( 2π t/T<sub>1</sub>), cos( 2π t/T<sub>1</sub>) )_ and calculating its membership function to the clusters formed in the clustering step. However, prediction for a given time means that you want to calculate the *conditional* probability _p(a|t)_. To do so, we first estimate the conditional probabilistic distribution _p(a|t)_ over the domain of _a_. This is performed in a practical manner - we fix the time _t_, for which we want to perform a prediction and we choose the values of _a<sub>c</sub>_, which represent _a_'s domain with sufficient granularity. Then, we project these values into the hypertime space, i.e. we form _( a<sub>c</sub>, sin( 2π t/T), cos( 2π t/T) )_ and calculate _p(a<sub>c</sub>,t) = p( a<sub>c</sub>, sin( 2π t/T), cos( 2π t/T) ) for all values of _a<sub>c</sub>_. Then, we normalize the results so that the sum of _p(a<sub>c</sub>,t)_ over all _a<sub>c</sub>_'s is 1.
 
 
 For details, please refer to the papers published so far:
