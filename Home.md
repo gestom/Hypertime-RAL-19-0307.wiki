@@ -15,7 +15,7 @@ This means that we neglect the time domain for now.
 
 #### Clustering
 
-Then, we run clustering over the _<sup>0</sup>x<sub>i</sub>_. Let's say that we chose to use Gaussian mixtures with two clusters. We should get an estimate of the probabilistic distribution of _a_ as displayed on the picture. 
+Then, we run clustering over the _<sup>0</sup>x<sub>i</sub>_. Let's say that we chose to use Gaussian mixtures with two clusters. We should get an estimate of the probabilistic distribution of _a_ as displayed on the picture. After this step, we can estimate the probability of obtaining a given measurement _a_. Although we could estimate the probabilistic distribution of _a_ analytically, a practical solution to estimate it is calculating _p(a)_ over the domain of _a_.
 
 #### Model Error Estimation
 
@@ -27,7 +27,17 @@ Now, we take the errors _e<sub>i</sub> and times _i<sub>i</sub> we check if they
 
 #### Hypertime space extension
 
-Now, we take all values in _<sup>0</sup>x<sub>i</sub>_ and add the temporal information to them. This is done by extending each _<sup>0</sup>x<sub>i</sub>_ with two additional values  _sin(2π t<sub>i</sub>/T)_ and _cos(2π t<sub>i</sub>/T)_, obtaining a vector _<sup>1</sup>x<sub>i</sub> = (_<sup>0</sup>x<sub>i</sub>_,sin(2π t<sub>i</sub>/T)_ ,_cos(2π t<sub>i</sub>/T)_).
+Now, we take all values in _<sup>0</sup>x<sub>i</sub>_ and add the temporal information to them. This is done by extending each _<sup>0</sup>x<sub>i</sub>_ with two additional values  _sin( 2π t<sub>i</sub> /T )_ and _cos( 2π t<sub>i</sub> /T )_, obtaining a vector 
+_<sup>1</sup>x<sub>i</sub> = ( <sup>0</sup>x<sub>i</sub>_, sin( 2π t<sub>i</sub> /T), cos( 2π t<sub>i</sub> /T) )_.
+This causes the original timeline of _a<sub>i</sub>_ on Figure 1 to wrap around a unit circle, forming a cylinder as shown in Figure 3. In this space, measurements _a<sub>i</sub>_ from the similar time of the day will get close to each other, and form natural clusters characterising the number of people around at a given time of the day. Once the points are projected, we repeat the **clustering** step.
+
+#### Clustering
+
+This time, we run clustering over the _<sup>1</sup>x<sub>i</sub>_. Let's say that we chose to use Gaussian mixtures with three clusters, and we can obtain clusters as on Figure 4. This model allows us to calculate the joint probability _p(a,t)_ simply as a sum of membership functions to these clusters. 
+
+#### Prediction
+
+However, prediction for a given time means that you want to calculate the *conditional* probability _p(a|t)_. To do so, we first estimate the conditional probabilistic distribution _p(a|t)_ over the domain of _a_. This is performed in a practical manner - we fix the time _t_, for which we want to perform a prediction and we choose the values of _a<sub>c</sub>_, which represent _a_'s domain with sufficient granularity. Then, we project these values into the hypertime space, i.e. we form _( a<sub>c</sub>, sin( 2π t/T), cos( 2π t/T) )_ and calculate _p(a<sub>c</sub>,t) = p( a<sub>c</sub>, sin( 2π t/T), cos( 2π t/T) ) for all values of _a<sub>c</sub>_. Then, we normalize the results so that the sum of _p(a<sub>c</sub>,t)_ over all _a<sub>c</sub>_'s is 1.
 
 
 For details, please refer to the papers published so far:
